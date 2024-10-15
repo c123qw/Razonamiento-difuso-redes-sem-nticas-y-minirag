@@ -1,7 +1,4 @@
-#Practica 2 - SBC
-Estudiantes:
-Ignacio Ramirez
-Carlos Mantilla 
+# Practica 2 - SBC
 
 # Práctica 2: Razonamiento Difuso hacia Atrás  
 **Sistemas Basados en Conocimiento 2024/25 **
@@ -22,3 +19,6 @@ Este proyecto implementa un sistema de razonamiento hacia atrás con **lógica d
 - **Visualizar la base de conocimiento**: `print`
 
 
+# Estudiantes:
+- **Ignacio Ramirez**
+- **Carlos Mantilla** 
