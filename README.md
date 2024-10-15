@@ -1,7 +1,7 @@
 # Practica 2 - SBC
 
 # Práctica 2: Razonamiento Difuso hacia Atrás  
-**Sistemas Basados en Conocimiento 2024/25 **
+**Sistemas Basados en Conocimiento 2024/25**
 
 Este proyecto implementa un sistema de razonamiento hacia atrás con **lógica difusa** basado en reglas, desarrollado en **Python** y ejecutado desde la terminal. El objetivo es evaluar consultas sobre una base de conocimiento dada y determinar si se cumplen, con un grado de verdad asociado.
 
