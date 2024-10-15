@@ -1,0 +1,13 @@
+# Entorno virtual
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Archivos de configuración de IDE
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Archivos de configuración de entorno
+.env
