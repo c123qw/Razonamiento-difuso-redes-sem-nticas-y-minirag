@@ -1,7 +1,7 @@
 [project]
 name = "sbc-g06-p2"
 version = "0.1.0"
-description = "Add your description here"
+description = "Un sistema basado en reglas que implementa razonamiento difuso hacia atrás para responder consultas basadas en una base de conocimiento."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
