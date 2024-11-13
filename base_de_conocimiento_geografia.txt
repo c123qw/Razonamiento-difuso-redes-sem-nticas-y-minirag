@@ -1,0 +1,116 @@
+
+# Ciudades y sus continentes
+q6:Madrid wdt:P30 q6:Europa;
+    t6:tiene q6:Puerta_de_Alcala;
+    t6:es_conocida_por "La cultura y el arte español";
+    t6:clima "Mediterráneo";
+    t6:atractivo_turistico q6:Museo_del_Prado.
+
+q6:Barcelona wdt:P30 q6:Europa;
+    t6:tiene q6:La_Sagrada_Familia;
+    t6:es_conocida_por "Arquitectura modernista";
+    t6:clima "Mediterráneo";
+    t6:atractivo_turistico q6:Parque_Güell.
+
+q6:Paris wdt:P30 q6:Europa;
+    t6:tiene q6:Torre_Eiffel;
+    t6:es_conocida_por "El arte y la gastronomía";
+    t6:clima "Oceánico";
+    t6:atractivo_turistico q6:Museo_del_Louvre.
+
+q6:Uttar_Pradesh wdt:P30 q6:Asia;
+    t6:tiene q6:Taj_Mahal;
+    t6:es_conocida_por "Su rica historia cultural";
+    t6:clima "Tropical";
+    t6:atractivo_turistico q6:Parque_Nacional_de_Ranthambore.
+
+q6:Rio_de_janeiro wdt:P30 q6:America_del_sur;
+    t6:tiene q6:Cristo_redentor;
+    t6:es_conocida_por "Su carnaval y playas";
+    t6:clima "Tropical";
+    t6:atractivo_turistico q6:Playas_de_Copacabana.
+
+q6:Nueva_York wdt:P30 q6:America_del_norte;
+    t6:tiene q6:Empire_State;
+    t6:es_conocida_por "El centro de la cultura y los negocios";
+    t6:clima "Continental";
+    t6:atractivo_turistico q6:Central_Park.
+
+q6:Tokio wdt:P30 q6:Asia;
+    t6:tiene q6:Torre_Tokio;
+    t6:es_conocida_por "Tecnología y cultura pop";
+    t6:clima "Continental";
+    t6:atractivo_turistico q6:Templo_Sensoji.
+
+q6:Londres wdt:P30 q6:Europa;
+    t6:tiene q6:Big_Ben;
+    t6:es_conocida_por "Historia y multiculturalidad";
+    t6:clima "Oceánico";
+    t6:atractivo_turistico q6:Museo_Británico.
+
+q6:Los_Ángeles wdt:P30 q6:America_del_norte;
+    t6:tiene q6:Hollywood_Sign;
+    t6:es_conocida_por "La industria del entretenimiento";
+    t6:clima "Mediterráneo";
+    t6:atractivo_turistico q6:Disneyland.
+
+q6:El_Cairo wdt:P30 q6:Africa;
+    t6:tiene q6:Piramides_de_Guiza;
+    t6:es_conocida_por "La historia antigua y las pirámides";
+    t6:clima "Desértico";
+    t6:atractivo_turistico q6:Museo_Egipcio.
+
+# Alturas sobre el mar y población
+q6:Madrid wdt:P2044 "663";
+    t6:habitantes "3332035".
+
+q6:Barcelona wdt:P2044 "12";
+    t6:habitantes "1660122".
+
+q6:Paris wdt:P2044 "35";
+    t6:habitantes "2145906".
+
+q6:Uttar_Pradesh wdt:P2044 "47";
+    t6:habitantes "257054568".
+
+q6:Rio_de_janeiro wdt:P2044 "2";
+    t6:habitantes "6723674".
+
+q6:Nueva_York wdt:P2044 "2";
+    t6:habitantes "6723674".
+
+q6:Tokio wdt:P2044 "40";
+    t6:habitantes "13929286".
+
+q6:Londres wdt:P2044 "11";
+    t6:habitantes "8908081".
+
+q6:Los_Ángeles wdt:P2044 "93";
+    t6:habitantes "3980404".
+
+q6:El_Cairo wdt:P2044 "23";
+    t6:habitantes "9270000".
+
+# Relaciones adicionales
+q6:Madrid wdt:P840 q6:Museo_del_Prado.
+q6:Barcelona wdt:P840 q6:Museo_Picasso.
+q6:Paris wdt:P840 q6:Museo_del_Louvre.
+q6:Uttar_Pradesh wdt:P840 q6:Museo_del_Taj_Mahal.
+q6:Rio_de_janeiro wdt:P840 q6:Museo_de_Arte_Moderno.
+q6:Nueva_York wdt:P840 q6:Museo_de_Arte_Moderno.
+q6:Tokio wdt:P840 q6:Museo_de_Ciencia.
+q6:Londres wdt:P840 q6:Museo_Británico.
+q6:Los_Ángeles wdt:P840 q6:Museo_de_Ciencias_Industriales.
+q6:El_Cairo wdt:P840 q6:Museo_Egipcio.
+
+# Otras relaciones geográficas
+q6:Madrid wdt:P17 q6:España.
+q6:Barcelona wdt:P17 q6:España.
+q6:Paris wdt:P17 q6:Francia.
+q6:Uttar_Pradesh wdt:P17 q6:India.
+q6:Rio_de_janeiro wdt:P17 q6:Brasil.
+q6:Nueva_York wdt:P17 q6:Estados_Unidos.
+q6:Tokio wdt:P17 q6:Japon.
+q6:Londres wdt:P17 q6:Reino_Unido.
+q6:Los_Ángeles wdt:P17 q6:Estados_Unidos.
+q6:El_Cairo wdt:P17 q6:Egipto.

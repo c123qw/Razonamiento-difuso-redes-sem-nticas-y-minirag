@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 class Tripleta:
-    def _init_(self, sujeto, verbo, predicado):
+    def __init__(self, sujeto, verbo, predicado):
         self.sujeto = sujeto
         self.verbo = verbo
         self.predicado = predicado
@@ -14,7 +14,7 @@ class Tripleta:
 def ejecutar(ruta, script):
     click.echo(f"SBC_P3> Cargando {ruta} ... OK!")
     fichero = Path(ruta)
-    texto = fichero.read_text()
+    texto = fichero.read_text(encoding='utf-8')
     lista_tripletas = []
     procesar(texto, lista_tripletas)
     for tripleta in lista_tripletas:
@@ -24,33 +24,40 @@ def ejecutar(ruta, script):
         click.echo(f"SBC_P3> Ejecutando script {script} ... ")
 
 def procesar(texto, lista_tripletas):
+    sujeto_actual = None
     for line in texto.split("\n"):
+        line = line.strip()
         if line.startswith("#") or not line:
             continue
         tipo = line[0:2]
-        print(line)
+        #print(line)
         if tipo == 'q6':
             if '"' in line:
-                l = line.split('"')
-                predicado = l[1]
-                predicado = predicado[:-2]
+                l = line.split(':')
+                p = l[2].split('"')
+                predicado = p[1]
+                verbo = p[0]
             else:
                 l = line.split(':')
                 predicado = l[3][:-1]
+                verbo = l[2].split(' ')[0]
 
             sujeto = l[1].split(' ')[0]
-            verbo = l[2].split(' ')[0]
+            sujeto_actual = sujeto
 
         elif tipo == 't6':
             if '"' in line:
-                l,predicado = line.split('"')
-                verbo = l.split(':')[1]
+                l = line.split(':')
+                p = l[1].split('"')
+                verbo = p[0]
+                predicado = p[1]
             else:
                 l = line.split(':')
-                verbo = l[1].split(' ')
+                verbo = l[1].split(' ')[0]
                 predicado = l[2][:-1]
 
-        lista_tripletas.append(Tripleta(sujeto,verbo,predicado))
 
-if _name_ == '_main_':
+        lista_tripletas.append(Tripleta(sujeto_actual,verbo,predicado))
+
+if __name__ == "__main__":
     ejecutar()
