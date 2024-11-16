@@ -1,55 +1,54 @@
-
 # Red Semántica 2: Animales y Hábitats
 
 # Animales y sus hábitats
 q6:Elefante wdt:P31 q6:Especie;
     t6:hábita q6:Savanna;
-    t6:es_conocido_por "Su memoria excepcional y tamaño imponente";
+    t6:es_conocido_por "Su_memoria_excepcional_y_tamaño_imponente";
     t6:en_peligro_de_extinción "Sí".
 
 q6:Tigre wdt:P31 q6:Especie;
-    t6:hábita q6:Selva;
-    t6:es_conocido_por "Su fuerza y habilidades de caza";
-    t6:en_peligro_de_extinción "Sí".
+    t6:hábita q6:Savanna;
+    t6:es_conocido_por "Su_fuerza_y_habilidades_de_caza";
+    t6:en_peligro_de_extinción "No".
 
 q6:Pinguino wdt:P31 q6:Especie;
     t6:hábita q6:Aguas_frías;
-    t6:es_conocido_por "Sus habilidades de nado y comportamiento social";
+    t6:es_conocido_por "Sus_habilidades_de_nado_y_comportamiento_social";
     t6:en_peligro_de_extinción "No".
 
 q6:Águila wdt:P31 q6:Especie;
     t6:hábita q6:Montañas;
-    t6:es_conocido_por "Su visión aguda y habilidades de caza";
+    t6:es_conocido_por "Su_visión_aguda_y_habilidades_de_caza";
     t6:en_peligro_de_extinción "No".
 
 q6:León wdt:P31 q6:Especie;
     t6:hábita q6:Sabana;
-    t6:es_conocido_por "Su estatus como rey de la selva";
+    t6:es_conocido_por "Su_estatus_como_rey_de_la_selva";
     t6:en_peligro_de_extinción "Sí".
 
 q6:Oso_polar wdt:P31 q6:Especie;
     t6:hábita q6:Ártico;
-    t6:es_conocido_por "Su adaptación al frío extremo";
+    t6:es_conocido_por "Su_adaptación_al_frío_extremo";
     t6:en_peligro_de_extinción "Sí".
 
 q6:Koala wdt:P31 q6:Especie;
     t6:hábita q6:Eucalipto;
-    t6:es_conocido_por "Su dieta exclusiva de hojas de eucalipto";
+    t6:es_conocido_por "Su_dieta_exclusiva_de_hojas_de_eucalipto";
     t6:en_peligro_de_extinción "Sí".
 
 q6:Ballena wdt:P31 q6:Especie;
     t6:hábita q6:Océanos;
-    t6:es_conocido_por "Su tamaño y canto";
+    t6:es_conocido_por "Su_tamaño_y_canto";
     t6:en_peligro_de_extinción "No".
 
 q6:Canguro wdt:P31 q6:Especie;
     t6:hábita q6:Pradera;
-    t6:es_conocido_por "Su habilidad para saltar";
+    t6:es_conocido_por "Su_habilidad_para_saltar";
     t6:en_peligro_de_extinción "No".
 
-q6:Tortuga_marin wdt:P31 q6:Especie;
+q6:Tortuga_marina wdt:P31 q6:Especie;
     t6:hábita q6:Océanos;
-    t6:es_conocido_por "Su longevidad y caparazón";
+    t6:es_conocido_por "Su_longevidad_y_caparazón";
     t6:en_peligro_de_extinción "Sí".
 
 # Relaciones entre animales y sus características
@@ -62,21 +61,21 @@ q6:Oso_polar t6:tiene q6:Adaptación_al_frío.
 q6:Koala t6:tiene q6:Alimentación_especializada.
 q6:Ballena t6:tiene q6:Comunicación_a_través_del_canto.
 q6:Canguro t6:tiene q6:Capacidad_de_salto.
-q6:Tortuga_marin t6:tiene q6:Longevidad.
+q6:Tortuga_marina t6:tiene q6:Longevidad.
 
 # Conexiones entre hábitats
-q6:Savanna t6:es_conocido_por "Gran biodiversidad de mamíferos".
-q6:Selva t6:es_conocido_por "Densa vegetación y rica biodiversidad".
-q6:Aguas_frías t6:es_conocido_por "Clima extremo y ecosistemas únicos".
-q6:Montañas t6:es_conocido_por "Climas variables y flora única".
-q6:Ártico t6:es_conocido_por "Bajas temperaturas y ecosistemas frágiles".
-q6:Eucalipto t6:es_conocido_por "Árboles altos y dieta de koalas".
-q6:Océanos t6:es_conocido_por "Extensas aguas y ecosistemas marinos".
-q6:Pradera t6:es_conocido_por "Terreno abierto y hábitats de mamíferos".
+q6:Savanna t6:es_conocido_por "Gran_biodiversidad_de_mamíferos".
+q6:Selva t6:es_conocido_por "Densa_vegetación_y_rica_biodiversidad".
+q6:Aguas_frías t6:es_conocido_por "Clima_extremo_y_ecosistemas_únicos".
+q6:Montañas t6:es_conocido_por "Climas_variables_y_flora_única".
+q6:Ártico t6:es_conocido_por "Bajas_temperaturas_y_ecosistemas_frágiles".
+q6:Eucalipto t6:es_conocido_por "Árboles_altos_y_dieta_de_koalas".
+q6:Océanos t6:es_conocido_por "Extensas_aguas_y_ecosistemas_marinos".
+q6:Pradera t6:es_conocido_por "Terreno_abierto_y_hábitats_de_mamíferos".
 
 # Información sobre conservación
 q6:Elefante t6:en_peligro_de_extinción "Sí".
-q6:Tigre t6:en_peligro_de_extinción "Sí".
+q6:Tigre t6:en_peligro_de_extinción "No".
 q6:Pinguino t6:en_peligro_de_extinción "No".
 q6:Águila t6:en_peligro_de_extinción "No".
 q6:León t6:en_peligro_de_extinción "Sí".
@@ -84,4 +83,4 @@ q6:Oso_polar t6:en_peligro_de_extinción "Sí".
 q6:Koala t6:en_peligro_de_extinción "Sí".
 q6:Ballena t6:en_peligro_de_extinción "No".
 q6:Canguro t6:en_peligro_de_extinción "No".
-q6:Tortuga_marin t6:en_peligro_de_extinción "Sí".
+q6:Tortuga_marina t6:en_peligro_de_extinción "Sí".

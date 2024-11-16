@@ -1,62 +1,61 @@
-
 # Ciudades y sus continentes
 q6:Madrid wdt:P30 q6:Europa;
     t6:tiene q6:Puerta_de_Alcala;
-    t6:es_conocida_por "La cultura y el arte español";
+    t6:es_conocida_por "La_cultura_y_el_arte_español";
     t6:clima "Mediterráneo";
     t6:atractivo_turistico q6:Museo_del_Prado.
 
 q6:Barcelona wdt:P30 q6:Europa;
     t6:tiene q6:La_Sagrada_Familia;
-    t6:es_conocida_por "Arquitectura modernista";
+    t6:es_conocida_por "Arquitectura_modernista";
     t6:clima "Mediterráneo";
     t6:atractivo_turistico q6:Parque_Güell.
 
 q6:Paris wdt:P30 q6:Europa;
     t6:tiene q6:Torre_Eiffel;
-    t6:es_conocida_por "El arte y la gastronomía";
+    t6:es_conocida_por "El_arte_y_la_gastronomía";
     t6:clima "Oceánico";
     t6:atractivo_turistico q6:Museo_del_Louvre.
 
 q6:Uttar_Pradesh wdt:P30 q6:Asia;
     t6:tiene q6:Taj_Mahal;
-    t6:es_conocida_por "Su rica historia cultural";
+    t6:es_conocida_por "Su_rica_historia_cultural";
     t6:clima "Tropical";
     t6:atractivo_turistico q6:Parque_Nacional_de_Ranthambore.
 
 q6:Rio_de_janeiro wdt:P30 q6:America_del_sur;
     t6:tiene q6:Cristo_redentor;
-    t6:es_conocida_por "Su carnaval y playas";
+    t6:es_conocida_por "Su_carnaval_y_playas";
     t6:clima "Tropical";
     t6:atractivo_turistico q6:Playas_de_Copacabana.
 
 q6:Nueva_York wdt:P30 q6:America_del_norte;
     t6:tiene q6:Empire_State;
-    t6:es_conocida_por "El centro de la cultura y los negocios";
+    t6:es_conocida_por "El_centro_de_la_cultura_y_los_negocios";
     t6:clima "Continental";
     t6:atractivo_turistico q6:Central_Park.
 
 q6:Tokio wdt:P30 q6:Asia;
     t6:tiene q6:Torre_Tokio;
-    t6:es_conocida_por "Tecnología y cultura pop";
+    t6:es_conocida_por "Tecnología_y_cultura_pop";
     t6:clima "Continental";
     t6:atractivo_turistico q6:Templo_Sensoji.
 
 q6:Londres wdt:P30 q6:Europa;
     t6:tiene q6:Big_Ben;
-    t6:es_conocida_por "Historia y multiculturalidad";
+    t6:es_conocida_por "Historia_y_multiculturalidad";
     t6:clima "Oceánico";
     t6:atractivo_turistico q6:Museo_Británico.
 
 q6:Los_Ángeles wdt:P30 q6:America_del_norte;
     t6:tiene q6:Hollywood_Sign;
-    t6:es_conocida_por "La industria del entretenimiento";
+    t6:es_conocida_por "La_industria_del_entretenimiento";
     t6:clima "Mediterráneo";
     t6:atractivo_turistico q6:Disneyland.
 
 q6:El_Cairo wdt:P30 q6:Africa;
     t6:tiene q6:Piramides_de_Guiza;
-    t6:es_conocida_por "La historia antigua y las pirámides";
+    t6:es_conocida_por "La_historia_antigua_y_las_pirámides";
     t6:clima "Desértico";
     t6:atractivo_turistico q6:Museo_Egipcio.
 
