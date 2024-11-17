@@ -19,9 +19,7 @@ Este proyecto implementa un sistema de razonamiento hacia atrás con **lógica d
 - **Visualizar la base de conocimiento**: `print`
 
 
-# Estudiantes:
-- **Ignacio Ramirez**
-- **Carlos Mantilla** 
+
 
 
 
@@ -104,12 +102,7 @@ Esta práctica consiste en implementar un sistema en Python que permita gestiona
 
 ---
 
-## Ejemplo de Consulta
+# Estudiantes:
+- **Ignacio Ramirez**
+- **Carlos Mantilla** 
 
-Archivo de comandos (`comandos.txt`):
-```shell
-load base_conocimiento_2.ttl
-select ?item where {
-    ?item t0:aficionado q0:LOTR .
-}
-draw "lotr.png"
