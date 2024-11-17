@@ -9,7 +9,7 @@ q6:Elefante wdt:P31 q6:Especie;
 q6:Tigre wdt:P31 q6:Especie;
     t6:hábita q6:Savanna;
     t6:es_conocido_por "Su_fuerza_y_habilidades_de_caza";
-    t6:en_peligro_de_extinción "No".
+    t6:en_peligro_de_extinción "Sí".
 
 q6:Pinguino wdt:P31 q6:Especie;
     t6:hábita q6:Aguas_frías;
