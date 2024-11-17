@@ -1,7 +1,7 @@
 name = "sbc-g06-p3"
 version = "1.0.0"
 description = "Sistema para gestionar redes semánticas y realizar consultas usando un subconjunto de RDF y SPARQL."
-readme = "README_3.md"
+readme = "README.md"
 dependencies = [
     "python>=3.10",
     "click>=8.1.7",
