@@ -15,8 +15,8 @@ description = "Sistema para gestionar redes semánticas y realizar consultas usa
 authors = ["Ignacio Ramírez", "Carlos Mantilla"]
 readme = "README.md"
 dependencies = [
-    "python>= ^3.10"
-    "click>= ^8.1.7"
-    "networkx>= ^3.1"
-    "matplotlib>= ^3.7.2"
+    "python>=3.10",
+    "click>=8.1.7",
+    "networkx>=3.1",
+    "matplotlib>=3.7.2"
 ]
