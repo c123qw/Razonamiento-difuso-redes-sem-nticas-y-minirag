@@ -2,6 +2,5 @@ load /Users/carloscole/PycharmProjects/FDI_SBC_G06/Practica_3/base_de_conocimien
 select ?item
 where {
     ?item t6:hábita q6:Savanna.
-    ?item t6:en_peligro_de_extinción "Sí".
 }
 draw "lotr.png"

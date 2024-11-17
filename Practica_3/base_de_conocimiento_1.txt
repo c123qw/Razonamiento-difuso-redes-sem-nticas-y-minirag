@@ -1,0 +1,197 @@
+# Ciudades y sus continentes
+q6:Madrid wdt:P30 q6:Europa;
+    t6:tiene q6:Puerta_de_Alcala;
+    t6:es_conocida_por "La_cultura_y_el_arte_español";
+    t6:clima "Mediterráneo";
+    t6:atractivo_turistico q6:Museo_del_Prado;
+    t6:area_metropolitana "6075000";
+    t6:densidad_poblacional "5200";
+    t6:patrimonio_historico "Patrimonio_de_la_Humanidad";
+    t6:idioma_oficial "Español";
+    t6:pais q6:España;
+    t6:zona_horaria "UTC+1";
+    t6:distancia_a_londres "1445_km";
+    t6:transporte_publico "Metro_de_Madrid";
+    t6:universidad_importante q6:Universidad_de_Madrid;
+    t6:eventos_importantes "Fiestas_de_San_Isidro".
+
+q6:Barcelona wdt:P30 q6:Europa;
+    t6:tiene q6:La_Sagrada_Familia;
+    t6:es_conocida_por "Arquitectura_modernista";
+    t6:clima "Mediterráneo";
+    t6:atractivo_turistico q6:Parque_Güell;
+    t6:densidad_poblacional "13834";
+    t6:idioma_oficial "Español";
+    t6:pais q6:España;
+    t6:zona_horaria "UTC+1";
+    t6:transporte_publico "Metro_de_Barcelona";
+    t6:universidad_importante q6:Universidad_de_Barcelona;
+    t6:eventos_importantes "La_Merced";
+    t6:patrimonio_historico "Patrimonio_de_la_Humanidad".
+
+q6:Paris wdt:P30 q6:Europa;
+    t6:tiene q6:Torre_Eiffel;
+    t6:es_conocida_por "El_arte_y_la_gastronomía";
+    t6:clima "Oceánico";
+    t6:atractivo_turistico q6:Museo_del_Louvre;
+    t6:densidad_poblacional "10500";
+    t6:idioma_oficial "Francés";
+    t6:pais q6:Francia;
+    t6:zona_horaria "UTC+1";
+    t6:transporte_publico "Metro_de_París";
+    t6:universidad_importante q6:Universidad_de_Paris;
+    t6:eventos_importantes "Semana_de_la_Fashion";
+    t6:patrimonio_historico "Patrimonio_de_la_Humanidad".
+
+q6:Uttar_Pradesh wdt:P30 q6:Asia;
+    t6:tiene q6:Taj_Mahal;
+    t6:es_conocida_por "Su_rica_historia_cultural";
+    t6:clima "Tropical";
+    t6:atractivo_turistico q6:Parque_Nacional_de_Ranthambore;
+    t6:tiene_museo q6:Museo_del_Taj_Mahal;
+    t6:economia_basada_en "Agricultura";
+    t6:idioma_oficial "Hindi";
+    t6:pais q6:India;
+    t6:zona_horaria "UTC+5:30";
+    t6:transporte_publico "Red_de_ferrocarriles_de_India";
+    t6:universidad_importante q6:Universidad_de_Aligarh;
+    t6:eventos_importantes "Festival_de_Rakhi".
+
+q6:Rio_de_janeiro wdt:P30 q6:America_del_sur;
+    t6:tiene q6:Cristo_redentor;
+    t6:es_conocida_por "Su_carnaval_y_playas";
+    t6:clima "Tropical";
+    t6:atractivo_turistico q6:Playas_de_Copacabana;
+    t6:densidad_poblacional "5400";
+    t6:idioma_oficial "Portugués";
+    t6:pais q6:Brasil;
+    t6:zona_horaria "UTC-3";
+    t6:transporte_publico "Transporte_público_de_Rio";
+    t6:universidad_importante q6:Universidad_Federal_de_Rio_de_Janeiro;
+    t6:eventos_importantes "Carnaval_de_Rio".
+
+q6:Nueva_York wdt:P30 q6:America_del_norte;
+    t6:tiene q6:Empire_State;
+    t6:es_conocida_por "El_centro_de_la_cultura_y_los_negocios";
+    t6:clima "Continental";
+    t6:atractivo_turistico q6:Central_Park;
+    t6:economia_basada_en "Finanzas";
+    t6:acceso_a_educacion "Alta";
+    t6:densidad_poblacional "10500";
+    t6:idioma_oficial "Inglés";
+    t6:pais q6:Estados_Unidos;
+    t6:zona_horaria "UTC-5";
+    t6:transporte_publico "Metro_de_Nueva_York";
+    t6:universidad_importante q6:Universidad_de_Columbia;
+    t6:eventos_importantes "Desfile_de_Acción_de_Gracias".
+
+q6:Tokio wdt:P30 q6:Asia;
+    t6:tiene q6:Torre_Tokio;
+    t6:es_conocida_por "Tecnología_y_cultura_pop";
+    t6:clima "Continental";
+    t6:atractivo_turistico q6:Templo_Sensoji;
+    t6:densidad_poblacional "6340";
+    t6:idioma_oficial "Japonés";
+    t6:pais q6:Japon;
+    t6:zona_horaria "UTC+9";
+    t6:transporte_publico "Metro_de_Tokio";
+    t6:universidad_importante q6:Universidad_de_Tokio;
+    t6:eventos_importantes "Festival_de_Luces_de_Tokio".
+
+q6:Londres wdt:P30 q6:Europa;
+    t6:tiene q6:Big_Ben;
+    t6:es_conocida_por "Historia_y_multiculturalidad";
+    t6:clima "Oceánico";
+    t6:atractivo_turistico q6:Museo_Británico;
+    t6:densidad_poblacional "5600";
+    t6:idioma_oficial "Inglés";
+    t6:pais q6:Reino_Unido;
+    t6:zona_horaria "UTC";
+    t6:transporte_publico "Metro_de_Londres";
+    t6:universidad_importante q6:Universidad_de_Londres;
+    t6:eventos_importantes "London_Fashion_Week".
+
+q6:Los_Ángeles wdt:P30 q6:America_del_norte;
+    t6:tiene q6:Hollywood_Sign;
+    t6:es_conocida_por "La_industria_del_entretenimiento";
+    t6:clima "Mediterráneo";
+    t6:atractivo_turistico q6:Disneyland;
+    t6:densidad_poblacional "3030";
+    t6:idioma_oficial "Inglés";
+    t6:pais q6:Estados_Unidos;
+    t6:zona_horaria "UTC-8";
+    t6:transporte_publico "Metro_de_Los_Ángeles";
+    t6:universidad_importante q6:Universidad_de_Southern_California;
+    t6:eventos_importantes "Premios_Óscar".
+
+q6:El_Cairo wdt:P30 q6:Africa;
+    t6:tiene q6:Piramides_de_Guiza;
+    t6:es_conocida_por "La_historia_antigua_y_las_pirámides";
+    t6:clima "Desértico";
+    t6:atractivo_turistico q6:Museo_Egipcio;
+    t6:densidad_poblacional "19400";
+    t6:idioma_oficial "Árabe";
+    t6:pais q6:Egipto;
+    t6:zona_horaria "UTC+2";
+    t6:transporte_publico "Metro_de_El_Cairo";
+    t6:universidad_importante q6:Universidad_de_El_Cairo;
+    t6:eventos_importantes "Ramadán".
+
+# Alturas sobre el mar y población
+q6:Madrid wdt:P2044 "663";
+    t6:habitantes "3332035".
+
+q6:Barcelona wdt:P2044 "12";
+    t6:habitantes "1660122".
+
+q6:Paris wdt:P2044 "35";
+    t6:habitantes "2145906".
+
+q6:Uttar_Pradesh wdt:P2044 "47";
+    t6:habitantes "257054568".
+
+q6:Rio_de_janeiro wdt:P2044 "2";
+    t6:habitantes "6723674".
+
+q6:Nueva_York wdt:P2044 "2";
+    t6:habitantes "6723674".
+
+q6:Tokio wdt:P2044 "40";
+    t6:habitantes "13929286".
+
+q6:Londres wdt:P2044 "11";
+    t6:habitantes "8908081".
+
+q6:Los_Ángeles wdt:P2044 "93";
+    t6:habitantes "3980404".
+
+q6:El_Cairo wdt:P2044 "23";
+    t6:habitantes "9270000".
+
+# Relaciones adicionales
+q6:Madrid t6:tiene_museo q6:Museo_del_Prado.
+q6:Barcelona t6:tiene_museo q6:Museo_Picasso.
+q6:Paris t6:tiene_museo q6:Museo_del_Louvre.
+q6:Uttar_Pradesh t6:tiene_museo q6:Museo_del_Taj_Mahal.
+q6:Rio_de_janeiro t6:tiene_museo q6:Museo_de_Arte_Moderno.
+q6:Nueva_York t6:tiene_museo q6:Museo_de_Arte_Moderno.
+q6:Tokio t6:tiene_museo q6:Museo_de_Ciencia.
+q6:Londres t6:tiene_museo q6:Museo_Británico.
+q6:Los_Ángeles t6:tiene_museo q6:Museo_de_Ciencias_Industriales.
+q6:El_Cairo t6:tiene_museo q6:Museo_Egipcio.
+
+# Otras relaciones geográficas
+q6:Madrid wdt:P17 q6:España.
+q6:Barcelona wdt:P17 q6:España.
+q6:Paris wdt:P17 q6:Francia.
+q6:Uttar_Pradesh wdt:P17 q6:India.
+q6:Rio_de_janeiro wdt:P17 q6:Brasil.
+q6:Nueva_York wdt:P17 q6:Estados_Unidos.
+q6:Tokio wdt:P17 q6:Japon.
+q6:Londres wdt:P17 q6:Reino_Unido.
+q6:Los_Ángeles wdt:P17 q6:Estados_Unidos.
+q6:El_Cairo wdt:P17 q6:Egipto.
+
+# Relaciones adicionales
+q6:Uttar_Pradesh wdt:P2046 q6:Parque_Nacional_de_Ranthambore.
+q6:El_Cairo wdt:P1435 q6:Piramides_de_Guiza.
