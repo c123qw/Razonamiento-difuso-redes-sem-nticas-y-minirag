@@ -8,7 +8,7 @@ dependencies = [
     "click>=8.1.7",
 ]
 
-[project]
+
 name = "sbc-g06-p3"
 version = "1.0.0"
 description = "Sistema para gestionar redes semánticas y realizar consultas usando un subconjunto de RDF y SPARQL."

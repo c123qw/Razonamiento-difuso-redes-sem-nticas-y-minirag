@@ -1,4 +1,4 @@
-load /Users/carloscole/PycharmProjects/FDI_SBC_G06/base_de_conocimiento_2.txt
+load /Users/carloscole/PycharmProjects/FDI_SBC_G06/Practica_3/base_de_conocimiento_2.txt
 select ?item
 where {
     ?item t6:hábita q6:Savanna.

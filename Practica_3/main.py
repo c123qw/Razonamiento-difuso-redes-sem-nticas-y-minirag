@@ -66,10 +66,11 @@ def procesar_fichero_comandos(comandos, lista_tripletas):
     for comando in comandos.split("\n"):
         if "load" in comando:
             load_base(comando, lista_tripletas)
+        elif "draw" in comando:
+            generar_grafo(resultados, tripletas_de_busqueda, comando)
         procesar_consulta(
             comando, select, tripletas_de_busqueda, lista_tripletas, resultados
         )
-
 
 def procesar_consulta(
     comando, select, tripletas_de_busqueda, lista_tripletas, resultados
@@ -82,8 +83,6 @@ def procesar_consulta(
         for objetivo in select:
             busqueda(objetivo, tripletas_de_busqueda, lista_tripletas, resultados)
         mostrar_resultados(resultados, select)
-    elif "draw" in comando:
-        generar_grafo(resultados, tripletas_de_busqueda)
 
 
 def conseguir_objetivo(comando, select):
@@ -181,6 +180,7 @@ def mostrar_resultados(resultados, objetivos):
 
 def procesar_comando(instruccion, lista_tripletas):
     resultado = "No"
+    consulta = False
     while resultado[0:2] == "No":
         mostrar_comandos()
         if len(instruccion) > 0:
@@ -196,25 +196,29 @@ def procesar_comando(instruccion, lista_tripletas):
                 instruccion = input("SBC_P3> ")
 
             elif "load" in instruccion:
-                line = instruccion[5:]
-                load_base(line, lista_tripletas)
+                load_base(instruccion, lista_tripletas)
                 instruccion = input("SBC_P3> ")
 
             elif 'draw' in instruccion:
-                generar_grafo(resultados, tripletas_de_busqueda)
+                if not consulta:
+                    instruccion = input("SBC_P3> No se ha generado ninguna consulta por lo tanto no se puede generar el grafo")
+                else:
+                    generar_grafo(resultados, tripletas_de_busqueda, instruccion)
+                    instruccion = input("SBC_P3> ")
 
             elif "save" in instruccion:
-                line = instruccion[5:]
-                save_base(line, lista_tripletas)
+                save_base(instruccion, lista_tripletas)
                 instruccion = input("SBC_P3> ")
             elif "select" in instruccion:
+                consulta = True
                 consulta_formateada = formatear_consulta(instruccion)
                 tripletas_de_busqueda = []
                 select = []
+                resultados = set()
                 print(consulta_formateada)
                 for line in consulta_formateada.splitlines():
                     procesar_consulta(
-                        line, select, tripletas_de_busqueda, lista_tripletas
+                        line, select, tripletas_de_busqueda, lista_tripletas, resultados
                     )
                 instruccion = input("SBC_P3> ")
             else:
@@ -260,8 +264,8 @@ def load_base(line, lista_tripletas):
 
 def save_base(line, lista_tripletas):
     # line = '/Users/carloscole/Downloads/base_de_conocimiento_nueva.txt'
-
-    with open(line, "w") as f:
+    ruta = line.split(" ")[1]
+    with open(ruta, "w") as f:
         for tripleta in lista_tripletas:
             # Escribir cada tripleta en una línea
             linea = (
@@ -292,7 +296,7 @@ def mostrar_comandos():
     print("     Pulsa enter para terminar con la ejecución")
 
 
-def generar_grafo(resultados, tripletas_de_busqueda):
+def generar_grafo(resultados, tripletas_de_busqueda, nombre):
     """
     Genera y muestra un grafo donde los resultados se conectan a las entidades de las condiciones.
 
@@ -300,6 +304,7 @@ def generar_grafo(resultados, tripletas_de_busqueda):
     :param tripletas_de_busqueda: Lista de condiciones (tripletas).
     """
     click.echo(f"SBC_P3> Exportando grafo a 'grafo_resultados.png'... OK!")
+    nombre = nombre.split(" ")[1]
     G = nx.DiGraph()
 
     # Añadir nodos y aristas basados en los resultados y las tripletas de búsqueda
@@ -330,7 +335,7 @@ def generar_grafo(resultados, tripletas_de_busqueda):
 
     # Mostrar el grafo en pantalla
     plt.title("Grafo de resultados y condiciones")
-    plt.savefig("grafo_resultados.png")
+    plt.savefig(f"{nombre}.png")
     plt.show()
 
 
