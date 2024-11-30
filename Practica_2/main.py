@@ -60,16 +60,11 @@ def ejecutar(base_reglas, base_hechos, texto):
                 consulta_cons = instruccion[:-1]
                 lista_explicabilidad = []
                 res = backward_chain(
-                    consulta_cons, base_hechos, base_reglas, lista_explicabilidad, 0
+                    consulta_cons, base_hechos, base_reglas, lista_explicabilidad, memo=None
                 )
 
-                print(
-                    "Esta es la ruta completa que sigue el progama para explicar a que reglas accede ordenadamente"
-                )
-                for elem in lista_explicabilidad:
-                    print(" -> ", elem, end="")
+                mostrar_explicabilidad(lista_explicabilidad)
 
-                print("")
                 if res == 1:
                     resultado = "Sí"
                     print(resultado)
@@ -89,6 +84,12 @@ def ejecutar(base_reglas, base_hechos, texto):
             resultado = "Si"
 
 
+def mostrar_explicabilidad(lista_explicabilidad):
+    # Mostrar la ruta completa que sigue el programa
+    print("Esta es la ruta completa que sigue el programa para explicar a qué reglas accede ordenadamente:")
+    for elem in lista_explicabilidad:
+        print(" ->", elem, end="")
+    print("")
 def evaluar(resultado):
     """
     Función que se encarga de clasificar el resultado en 3 categorías
@@ -119,7 +120,7 @@ def añadir_hecho(instruccion, base_hechos):
         else:
             print("Este hecho ya esta en la lista")
     else:
-        hecho = instruccion.strip()
+        hecho = instruccion.split(" ")[1]
         if comprobar_nuevo_hecho(base_hechos, hecho):
             base_hechos.append(Hecho(hecho))
         else:
@@ -148,6 +149,7 @@ def mostrar(texto, base_hechos):
     for line in texto.split("\n"):
         if line.startswith("#") or not line:
             continue
+        print(line)
 
     for hecho in base_hechos:
         print(hecho.hecho, ":-", hecho.gv, "\n")
@@ -178,102 +180,40 @@ def procesar_fichero(texto, base_reglas):
             base_reglas.append(Regla(cons, antecedentes))
 
 
-def backward_chain(
-    consulta_cons, consulta_hechos, base_con, l_explicabilidad, indice_regla=0
-):
-    """
-    Es una función recursiva que se encarga de implementar el algoritmo de razonamiento hacia atrás
-    donde comprueba los dos casos bases, la base del algoritmo donde se realiza el calculo del grado de verdad
-    donde elegimos como AND el minimo de los grados y como OR el máximo, tambié llamamos a otra funcion auxiliar que se
-    encarga de copmprobar si los antecedentes se cumplen, por ultimo una lllamda recursiva que va recorriendo los elementos
-    de la lista de reglas en busca de una coincidencia
+def backward_chain(consulta_cons, hechos, reglas, lista_explicabilidad,memo=None):
+    if memo is None:
+        memo = {}
 
-    :param l_explicabilidad: lista que guarda los consecuentes y los antecedentes usados para comprobar la meta
-    :param consulta_cons: hace referencia a la meta
-    :param consulta_hechos: lista de hechos
-    :param base_con: lista de regalas
-    :param indice_regla: indice para acceder a los elementos de la lista de reglas
-    :return: devuelve el grado de verdad final de la cadena
-    """
-    # Caso base si el consecuente pertenece a mi lista de hechos
-    if len(l_explicabilidad) == 0 and consulta_cons not in l_explicabilidad:
-        l_explicabilidad.append(consulta_cons)
-    for hecho in consulta_hechos:
-        if consulta_cons == hecho.hecho:
+    if consulta_cons in memo:
+        return memo[consulta_cons]
+
+    for hecho in hechos:
+        if hecho.hecho == consulta_cons:
+            lista_explicabilidad.append(hecho.hecho)
+            memo[consulta_cons] = hecho.gv
             return hecho.gv
 
-    # Segundo caso base si llegaos al final de la lista de reglas, es decir, no hemos encontrado coincidencia con el consecuente
-    if indice_regla >= len(base_con):
-        return 0
+    max_gv = 0
+    for regla in reglas:
+        if regla.cons == consulta_cons:
+            lista_explicabilidad.append(f"Regla: {regla.cons} <- {', '.join(regla.antecedentes)}")
+            gv_antecedentes = 1
+            for antecedente in regla.antecedentes:
+                gv_antecedente = backward_chain(antecedente, hechos, reglas,lista_explicabilidad, memo)
+                if gv_antecedentes == 0:
+                    gv_antecedentes = 1
 
-    regla_actual = base_con[indice_regla]
+                gv_antecedentes = min(gv_antecedentes, gv_antecedente)
+                if gv_antecedentes == 0:
+                    break
 
-    # Si encontramos una regla que tiene el consecuente que buscamos
-    if regla_actual.cons == consulta_cons:
-        grado_v = regla_actual.gv
-        res1 = comprobar_antecedentes(
-            regla_actual.antecedentes, consulta_hechos, base_con, l_explicabilidad
-        )  # Verificamos si todos los antecedentes se cumplen recursivamente
-        minimo = min(res1, grado_v)  # hacemos el AND con minimos
+            if gv_antecedentes == 0:
+                gv_antecedentes = 1
+            grado_actual = min(gv_antecedentes, regla.gv)
+            max_gv = max(max_gv, grado_actual)
 
-        res2 = backward_chain(
-            consulta_cons, consulta_hechos, base_con, l_explicabilidad, indice_regla + 1
-        )
-        # Caso en el que no se encuentra el elemento pero se coge su probabilidad para comparalo con el otro elemento del OR
-        if res2 > 0 and res1 == 0:
-            maximo = max(res2, grado_v)  # hacemos el OR con maximos
-        else:
-            maximo = max(res2, minimo)  # hacemos el OR con maximos
-        return maximo
-
-    # Llamamos a la funcion de forma recusvia para pasar al siguiente eelemento de la lista de reglas
-    res = backward_chain(
-        consulta_cons, consulta_hechos, base_con, l_explicabilidad, indice_regla + 1
-    )
-    return res
-
-
-def comprobar_antecedentes(
-    antecedentes,
-    consulta_hechos,
-    base_con,
-    l_explicabilidad,
-    indice_antecedente=0,
-):
-    """
-    Esta función compruba si los antecedentes se cumplen en ese caso calcula el grado de valor con un AND, en
-    caso contrario, devuelve un 0
-
-    :param l_explicabilidad: lista que guarda los consecuentes y los antecedentes usados para comprobar la meta
-    :param antecedentes: los antecedentes
-    :param consulta_hechos: lista de hechos
-    :param base_con: lista de reglas
-    :param indice_antecedente: el indice que nos permite acceder a los diferentes antecedentes
-    :return: devuelve el grado de verdad
-
-    """
-    for antecedente in antecedentes:
-        if antecedente not in l_explicabilidad:
-            l_explicabilidad.append(antecedente)
-    # Caso base si todos los antecedentes se cumplen
-    if indice_antecedente >= len(antecedentes):
-        return 1
-
-    antecedente = antecedentes[indice_antecedente]
-    res1 = backward_chain(antecedente, consulta_hechos, base_con, l_explicabilidad)
-    if res1 > 0:
-        # Si el antecedente actual se cumple pasa al siguiente antecedente
-        res = comprobar_antecedentes(
-            antecedentes,
-            consulta_hechos,
-            base_con,
-            l_explicabilidad,
-            indice_antecedente + 1,
-        )
-        minimo = min(res, res1)
-        return minimo
-    else:
-        return 0
+    memo[consulta_cons] = max_gv
+    return max_gv
 
 
 if __name__ == "__main__":
