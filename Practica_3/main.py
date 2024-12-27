@@ -270,8 +270,8 @@ def procesar_comando(instruccion, lista_tripletas):
     """
     resultado = "No"
     consulta = False
+    mostrar_comandos()
     while resultado[0:2] == "No":
-        mostrar_comandos()
         if len(instruccion) > 0:
             if "print" in instruccion:
                 mostrar_base(lista_tripletas)
@@ -282,8 +282,9 @@ def procesar_comando(instruccion, lista_tripletas):
                 click.echo(
                     f"SBC_P3> Añadiendo afirmación a la base de conocimiento ... OK!"
                 )
+                s, v, p = procesar_afirmacion(line, lista_tripletas)
                 lista_tripletas.append(
-                    Tripleta(procesar_afirmacion(line, lista_tripletas))
+                    Tripleta(s, v, p)
                 )
                 instruccion = input("SBC_P3> ")
 
@@ -293,12 +294,13 @@ def procesar_comando(instruccion, lista_tripletas):
 
             elif "draw" in instruccion:
                 if not consulta:
-                    instruccion = input(
+                    print(
                         "SBC_P3> No se ha generado ninguna consulta por lo tanto no se puede generar el grafo"
                     )
                 else:
                     generar_grafo(resultados, tripletas_de_busqueda, instruccion)
-                    instruccion = input("SBC_P3> ")
+
+                instruccion = input("SBC_P3> ")
 
             elif "save" in instruccion:
                 save_base(instruccion, lista_tripletas)
@@ -319,6 +321,7 @@ def procesar_comando(instruccion, lista_tripletas):
             else:
                 print("Instrucción no válida")
                 instruccion = input("SBC_P3> ")
+            mostrar_comandos()
         else:
             print("La ejecución se ha terminado")
             resultado = "Si"
@@ -410,7 +413,7 @@ def mostrar_comandos():
     print(
         "     select ? where{ q6:sujeto t6:verbo q6:predicado.  }: Realiza una consulta y muestra sus resultados"
     )
-    print("     draw: Guarda los resultados anteriores en formato grafo en PNG")
+    print('     draw <"nombre.png">: Guarda los resultados anteriores en formato grafo en PNG')
     print("     Pulsa enter para terminar con la ejecución")
 
 
@@ -421,8 +424,8 @@ def generar_grafo(resultados, tripletas_de_busqueda, nombre):
     :param resultados: Set con los resultados finales de la consulta.
     :param tripletas_de_busqueda: Lista de condiciones (tripletas).
     """
-    click.echo(f"SBC_P3> Exportando grafo a 'grafo_resultados.png'... OK!")
-    nombre = nombre.split(" ")[1]
+    nombre = nombre.split(" ")[1][1:-1]
+    click.echo(f"SBC_P3> Exportando grafo a '{nombre}'... OK!")
     G = nx.DiGraph()
 
     # Añadir nodos y aristas basados en los resultados y las tripletas de búsqueda
@@ -453,7 +456,7 @@ def generar_grafo(resultados, tripletas_de_busqueda, nombre):
 
     # Mostrar el grafo en pantalla
     plt.title("Grafo de resultados y condiciones")
-    plt.savefig(f"{nombre}.png")
+    plt.savefig(f"{nombre}")
     plt.show()
 
 
