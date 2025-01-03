@@ -26,8 +26,6 @@ def añadir_hecho(instruccion, base_hechos):
                 click.echo("SBC_P2> Este hecho ya está en la lista.")
     except ValueError as ve:
         click.echo(f"SBC_P2> Error al añadir hecho: {ve}")
-    except Exception as e:
-        click.echo(f"SBC_P2> Error inesperado al añadir hecho: {e}")
 
 def comprobar_nuevo_hecho(base_hechos, nuevo_hecho):
     """

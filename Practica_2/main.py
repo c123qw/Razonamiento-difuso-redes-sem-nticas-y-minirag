@@ -33,13 +33,9 @@ def main(ruta):
         return
     base_reglas = []
     base_hechos = []
-    try:
-        texto = fichero.read_text()
-        procesar_fichero(texto, base_reglas)
-        click.echo("SBC_P2> Base de reglas procesada correctamente.")
-    except Exception as e:
-        click.echo(f"SBC_P2> Se produjo un error al procesar el archivo: {e}")
-        return
+    texto = fichero.read_text()
+    procesar_fichero(texto, base_reglas)
+    click.echo("SBC_P2> Base de reglas procesada correctamente.")
     ejecutar(base_reglas, base_hechos, texto)
 
 

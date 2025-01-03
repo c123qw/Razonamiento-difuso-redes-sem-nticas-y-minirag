@@ -40,5 +40,3 @@ def procesar_fichero(texto, base_reglas):
                     base_reglas.append(Regla(cons, antecedentes))
         except ValueError as ve:
             click.echo(f"SBC_P2> Error en la línea {num_linea}: {ve}")
-        except Exception as e:
-            click.echo(f"SBC_P2> Error inesperado en la línea {num_linea}: {e}")
