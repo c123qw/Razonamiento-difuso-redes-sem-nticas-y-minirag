@@ -8,31 +8,36 @@ def abrir_script(script):
     try:
         fichero = Path(script)
         if not fichero.exists():
-            raise FileNotFoundError(f"El archivo o directorio '{script}' no existe.")
-        comandos = fichero.read_text()
+            raise FileNotFoundError(f"El archivo de comandos '{script}' no existe.")
+        # Leer contenido con codificación explícita para evitar problemas con caracteres especiales
+        comandos = fichero.read_text(encoding='utf-8')
         return comandos
-    except FileNotFoundError:
-        raise Exception(f"El archivo de comandos '{script}' no existe.")
-    except Exception as e:
-        raise Exception(f"Error al leer el archivo de comandos: {e}")
-
+    except FileNotFoundError as e:
+        raise FileNotFoundError(f"No se encontró el archivo: {script}.") from e
+    except UnicodeDecodeError as e:
+        raise IOError(f"Error al decodificar el archivo '{script}'. Verifica la codificación.") from e
+    except IOError as e:
+        raise IOError(f"Error al leer el archivo '{script}'.") from e
 
 
 def procesar_script(comandos, lista_tripletas):
     """
     Procesa el fichero comandos.txt de comandos y los ejecuta.
     """
-    try:
-        tripletas_de_busqueda = []
-        select = []
-        resultados = set()
-        for comando in comandos.split("\n"):
-            if "load" in comando:
-                load_base(comando, lista_tripletas)
-            elif "draw" in comando:
-                generar_grafo(resultados, tripletas_de_busqueda, comando)
-            procesar_consulta(
-                comando, select, tripletas_de_busqueda, lista_tripletas, resultados
-            )
-    except Exception as e:
-        raise Exception(f"Error al procesar los comandos: {e}")
+
+    tripletas_de_busqueda = []
+    select = []
+    resultados = []
+
+    for comando in comandos.splitlines():
+        comando = comando.strip()
+        if not comando:
+            continue  # Ignorar líneas vacías
+
+        if comando.startswith("load"):
+            load_base(comando, lista_tripletas)
+        elif comando.startswith("draw"):
+            generar_grafo(resultados, tripletas_de_busqueda, comando)
+        procesar_consulta(
+            comando, select, tripletas_de_busqueda, lista_tripletas, resultados
+        ) # Procesar consulta

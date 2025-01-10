@@ -12,11 +12,12 @@ def abrir_base(ruta, lista_tripletas):
             raise FileNotFoundError(f"El archivo o directorio '{ruta}' no existe.")
         texto = fichero.read_text()
         procesar_base(texto, lista_tripletas)
-    except FileNotFoundError:
-        raise Exception(f"El archivo de base de conocimiento '{ruta}' no existe.")
-    except Exception as e:
-        raise Exception(f"Error al abrir la base de conocimiento '{ruta}': {e}")
-
+    except FileNotFoundError as e:
+        raise FileNotFoundError(f"No se encontró el archivo: {ruta}.") from e
+    except UnicodeDecodeError as e:
+        raise IOError(f"Error al decodificar el archivo '{ruta}'. Verifica que esté en el formato correcto.") from e
+    except IOError as e:
+        raise IOError(f"Error al leer el archivo '{ruta}'.") from e
 
 def procesar_base(texto, lista_tripletas):
     """
@@ -57,6 +58,6 @@ def procesar_afirmacion(line, lista_tripletas):
         verbo = l[1]
         predicado = l[2][:-1]
         return sujeto, verbo, predicado
-    except Exception as e:
+    except ValueError as e:
         click.echo(f"Error al procesar la afirmación: {e}")
         return None, None, None

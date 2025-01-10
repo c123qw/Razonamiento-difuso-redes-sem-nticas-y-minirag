@@ -51,10 +51,7 @@ Esta práctica consiste en implementar un sistema en Python que permita gestiona
 1. **Línea de comandos:**  
    - Permitir especificar uno o varios archivos de base de conocimiento.
 
-2. **Interfaz interactiva:**  
-   - Admite comandos como `select`, `load`, y `draw`.
-
-3. **Consultas SPARQL básicas:**  
+2**Consultas SPARQL básicas:**  
    - Permitir consultas sobre tripletas RDF.  
    - Mostrar resultados en formato tabla.
 

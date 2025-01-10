@@ -19,7 +19,7 @@ def procesar_consulta(
         conseguir_condiciones(comando, tripletas_de_busqueda)
     elif "}" in comando:
         for objetivo in select:
-            busqueda(objetivo, tripletas_de_busqueda, lista_tripletas, resultados)
+            busqueda(objetivo, tripletas_de_busqueda, lista_tripletas, resultados, len(select))
         mostrar_resultados(resultados, select)
 
 
@@ -56,7 +56,7 @@ def conseguir_condiciones(comando, tripletas_de_busqueda):
 # Continúa escribiendo los docstrings para las demás funciones siguiendo este estilo.
 
 
-def busqueda(objetivo, condiciones, lista_tripletas, resultados):
+def busqueda(objetivo, condiciones, lista_tripletas, resultados, num_obj):
     """
     Realiza una búsqueda en la base de conocimiento según las condiciones dadas y
     agrega los resultados al conjunto de resultados.
@@ -66,7 +66,8 @@ def busqueda(objetivo, condiciones, lista_tripletas, resultados):
     :param lista_tripletas: Lista de tripletas de la base de conocimiento.
     :param resultados: Conjunto donde se almacenan los resultados.
     """
-    conjuntos_condiciones = [set() for _ in condiciones]
+    conjuntos_condiciones = [[] for _ in condiciones]
+    l = []
 
     for tripleta in lista_tripletas:
 
@@ -104,18 +105,43 @@ def busqueda(objetivo, condiciones, lista_tripletas, resultados):
                 or (tripleta_pos1 == condicion_pos1 and "?" in condicion_pos2)
                 or (tripleta_pos2 == condicion_pos2 and "?" in condicion_pos1)
             ):
-                if pos1 == 0:
-                    conjuntos_condiciones[cd].add(tripleta.sujeto)
-                elif pos1 == 1:
-                    conjuntos_condiciones[cd].add(tripleta.verbo)
-                elif pos1 == 2:
-                    conjuntos_condiciones[cd].add(tripleta.predicado)
 
-    resultados_finales = conjuntos_condiciones[0]
-    for conjunto in conjuntos_condiciones[1:]:
-        resultados_finales = resultados_finales.intersection(conjunto)
+                if pos1 == 0:
+                    print(tripleta.sujeto)
+                    if num_obj == 1:
+                        conjuntos_condiciones[cd].append(tripleta.sujeto)
+                    else: l.append(tripleta.sujeto)
+                elif pos1 == 1:
+                    print(tripleta.verbo)
+                    l.append(tripleta.verbo)
+                    if num_obj == 1 :
+                        conjuntos_condiciones[cd].append(tripleta.verbo)
+                    else:
+                        l.append(tripleta.sujeto)
+                elif pos1 == 2:
+                    print(tripleta.predicado)
+                    if num_obj == 1:
+                        conjuntos_condiciones[cd].append(tripleta.predicado)
+                    else:
+                        l.append(tripleta.predicado)
+
+    if num_obj == 1:
+        resultados_finales = conjuntos_condiciones[0]
+        for conjunto in conjuntos_condiciones[1:]:
+            if num_obj == 1:
+                resultados_finales = [
+                    r for r in resultados_finales if r in conjunto
+                ]  # Intersección
+    else:
+        resultados_finales = l
+
+    # Agregar los resultados finales a la lista de resultados original
     for resultado in resultados_finales:
-        resultados.add(resultado)
+        print(resultado)
+        resultados.append(resultado)
+
+    resultados.append('-----')
+
 
 def formatear_consulta(consulta):
     """
@@ -124,21 +150,19 @@ def formatear_consulta(consulta):
     :param consulta: Consulta en formato string.
     :return: Consulta formateada.
     """
-    try:
-        partes = consulta.split("where")
-        if len(partes) != 2:
-            raise ValueError("La consulta debe contener una cláusula 'where'.")
-        select = partes[0].strip()
-        where = partes[1].strip()
-        condiciones = where.strip("{}").split(".")
-        condiciones = [condicion.strip() for condicion in condiciones if condicion.strip()]
+    partes = consulta.split("where")
+    if len(partes) != 2:
+        raise ValueError("La consulta debe contener una cláusula 'where'.")
 
-        consulta_formateada = f"{select}\nwhere\n"
-        for condicion in condiciones:
-            consulta_formateada += f"    {condicion} .\n"
-        consulta_formateada += "}"
+    select = partes[0].strip()
+    where = partes[1].strip()
 
-        return consulta_formateada
-    except Exception as e:
-        click.echo(f"Error al formatear la consulta: {e}")
-        return ""
+    condiciones = where.strip("{}").split(".")
+    condiciones = [condicion.strip() for condicion in condiciones if condicion.strip()]
+
+    consulta_formateada = f"{select}\nwhere\n"
+    for condicion in condiciones:
+        consulta_formateada += f"    {condicion} .\n"
+    consulta_formateada += "}"
+
+    return consulta_formateada
