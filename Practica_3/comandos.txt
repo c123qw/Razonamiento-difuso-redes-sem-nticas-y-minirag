@@ -1,4 +1,4 @@
-load /Users/carloscole/Downloads/Bases_de_conocimiento_SPARQL/base_de_conocimiento_2.txt
+load /Users/carloscole/Downloads/base_de_conocimiento_animales.txt
 select ?item
 where {
     ?item t6:hábita q6:Savanna.

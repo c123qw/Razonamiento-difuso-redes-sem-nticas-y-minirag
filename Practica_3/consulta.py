@@ -13,15 +13,32 @@ def procesar_consulta(
     :param lista_tripletas: Lista de tripletas de la base de conocimiento.
     :param resultados: Conjunto donde se almacenan los resultados.
     """
-    if "select" in comando:
-        conseguir_objetivo(comando, select)
-    elif comando.endswith("."):
-        conseguir_condiciones(comando, tripletas_de_busqueda)
-    elif "}" in comando:
-        for objetivo in select:
-            busqueda(objetivo, tripletas_de_busqueda, lista_tripletas, resultados, len(select))
-        mostrar_resultados(resultados, select)
-
+    try:
+        if "select" in comando:
+            conseguir_objetivo(comando, select)
+        elif comando.endswith("."):
+            conseguir_condiciones(comando, tripletas_de_busqueda)
+        elif "}" in comando:
+            try:
+                for objetivo in select:
+                    busqueda(
+                        objetivo,
+                        tripletas_de_busqueda,
+                        lista_tripletas,
+                        resultados,
+                        len(select),
+                    )
+                mostrar_resultados(resultados, select)
+            except KeyError as ke:
+                print(f"Error de clave durante la búsqueda: {ke}")
+            except IndexError as ie:
+                print(f"Error de índice durante la búsqueda: {ie}")
+    except ValueError as ve:
+        print(f"Error de valor en el procesamiento: {ve}")
+    except KeyError as ke:
+        print(f"Error de clave en el procesamiento: {ke}")
+    except IndexError as ie:
+        print(f"Error de índice en el procesamiento: {ie}")
 
 def conseguir_objetivo(comando, select):
     """
@@ -30,13 +47,23 @@ def conseguir_objetivo(comando, select):
     :param comando: Consulta en formato string.
     :param select: Lista de objetivos a completar.
     """
-    partes = comando.split("select")[1].strip()
-    if "," in partes:
-        for elem in partes.split(","):
-            select.append(elem.strip())
-    else:
-        select.append(partes)
-    return select
+    try:
+        partes = comando.split("select")[1].strip()
+        if "," in partes:
+            try:
+                for elem in partes.split(","):
+                    select.append(elem.strip())
+            except AttributeError as ae:
+                print(f"Error al procesar los elementos de la lista: {ae}")
+        else:
+            select.append(partes)
+        return select
+    except IndexError as ie:
+        print(f"Error al dividir el comando: {ie}")
+    except AttributeError as ae:
+        print(f"Error al trabajar con la cadena: {ae}")
+    except Exception as e:
+        print(f"Se produjo un error inesperado: {e}")
 
 
 def conseguir_condiciones(comando, tripletas_de_busqueda):
